@@ -1,0 +1,246 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --page: 11 11 13;
+  --surface: 20 21 24;
+  --surface-2: 24 25 29;
+  --glass: 24 25 29;
+  --body: 255 255 255;
+  --muted: 160 164 171;
+  --line: 212 163 89;
+  --chart-grid: 255 255 255;
+}
+
+html.light {
+  --page: 244 242 238;
+  --surface: 255 255 255;
+  --surface-2: 249 247 243;
+  --glass: 255 255 255;
+  --body: 18 19 22;
+  --muted: 98 104 112;
+  --line: 184 134 59;
+  --chart-grid: 20 21 24;
+}
+
+@layer base {
+  * {
+    @apply border-line/20;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-page text-body font-sans antialiased;
+    background-image:
+      radial-gradient(900px 500px at 85% -10%, rgb(212 163 89 / 0.12), transparent 60%),
+      radial-gradient(700px 500px at -10% 100%, rgb(212 163 89 / 0.07), transparent 60%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    background-size: cover;
+    background-position: center;
+  }
+
+  ::selection {
+    background: rgb(212 163 89 / 0.3);
+    color: rgb(var(--body));
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  [role='button']:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid #d4a359;
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgb(var(--page));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--line) / 0.35);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--line) / 0.6);
+  }
+
+  input[type='date']::-webkit-calendar-picker-indicator {
+    filter: invert(0.7) sepia(1) saturate(3) hue-rotate(2deg);
+    cursor: pointer;
+  }
+  html.light input[type='date']::-webkit-calendar-picker-indicator {
+    filter: none;
+  }
+}
+
+@layer components {
+  .display {
+    @apply font-display font-bold italic uppercase leading-[0.95] tracking-tight;
+  }
+
+  .glass {
+    @apply rounded-2xl border border-line/20 bg-surface/80 shadow-card backdrop-blur-xl;
+  }
+
+  .glass-strong {
+    @apply rounded-2xl border border-line/25 bg-surface/95 shadow-card backdrop-blur-xl;
+  }
+
+  .gold-text {
+    background: linear-gradient(120deg, #e8c489 0%, #d4a359 45%, #b8863b 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .gold-rule {
+    @apply h-px w-full bg-gradient-to-r from-gold/60 via-gold/20 to-transparent;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold uppercase tracking-wider transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-gold {
+    @apply btn bg-gradient-to-br from-gold-light via-gold to-gold-dark text-[#171208] shadow-gold hover:brightness-110 active:scale-[0.98];
+  }
+
+  .btn-outline {
+    @apply btn border border-line/40 bg-transparent text-gold hover:border-gold hover:bg-gold/10 active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply btn border border-transparent bg-surface2/60 text-body hover:border-line/30 hover:bg-surface2 active:scale-[0.98];
+  }
+
+  .btn-danger {
+    @apply btn border border-red-500/30 bg-red-500/10 text-red-400 hover:bg-red-500/20;
+  }
+
+  .btn-icon {
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line/20 bg-surface2/60 text-muted transition hover:border-gold/50 hover:text-gold;
+  }
+
+  .input,
+  .select,
+  .textarea {
+    @apply w-full rounded-xl border border-line/20 bg-surface2/70 px-4 py-3 text-sm text-body placeholder:text-muted/60 outline-none transition focus:border-gold/70 focus:ring-2 focus:ring-gold/20;
+  }
+
+  .select {
+    @apply appearance-none pr-10;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23A0A4AB' stroke-width='2'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+  }
+
+  .label {
+    @apply mb-2 block text-[11px] font-semibold uppercase tracking-[0.14em] text-muted;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line/25 bg-gold/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-gold;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-lg border border-line/20 bg-surface2/60 px-2.5 py-1 text-[11px] font-medium text-muted;
+  }
+
+  .nav-link {
+    @apply flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-muted transition-all duration-200 hover:bg-gold/10 hover:text-gold;
+  }
+
+  .nav-link-active {
+    @apply bg-gold/15 text-gold shadow-[inset_2px_0_0_0_#D4A359];
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.28em] text-gold;
+  }
+
+  .card-pad {
+    @apply p-5 sm:p-6;
+  }
+
+  .divider {
+    @apply my-6 h-px bg-line/15;
+  }
+
+  .corner-accent {
+    position: relative;
+    overflow: hidden;
+  }
+  .corner-accent::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(225deg, rgb(212 163 89 / 0.45), transparent 55%);
+    clip-path: polygon(100% 0, 0 0, 100% 100%);
+    pointer-events: none;
+  }
+
+  .dot-grid {
+    background-image: radial-gradient(rgb(212 163 89 / 0.22) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .table-base {
+    @apply w-full text-left text-sm;
+  }
+  .table-base th {
+    @apply border-b border-line/15 px-4 py-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted;
+  }
+  .table-base td {
+    @apply border-b border-line/10 px-4 py-3.5 text-body/90;
+  }
+  .table-base tbody tr {
+    @apply transition-colors hover:bg-gold/[0.04];
+  }
+
+  .modal-backdrop {
+    @apply fixed inset-0 z-50 flex items-end justify-center bg-black/70 p-0 backdrop-blur-sm sm:items-center sm:p-6;
+    animation: fade-in 0.2s ease-out both;
+  }
+
+  .modal-panel {
+    @apply max-h-[92vh] w-full overflow-y-auto rounded-t-3xl border border-line/25 bg-surface p-6 shadow-card sm:max-w-lg sm:rounded-2xl;
+    animation: fade-up 0.25s ease-out both;
+  }
+
+  .stat-value {
+    @apply font-display text-3xl font-semibold leading-none tracking-tight text-body;
+  }
+
+  .skeleton {
+    @apply animate-pulse rounded-lg bg-surface2;
+  }
+
+  .skip-link {
+    @apply fixed left-4 top-4 z-[200] -translate-y-24 rounded-xl bg-gold px-4 py-2.5 text-sm font-semibold text-[#171208] shadow-card transition-transform focus:translate-y-0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

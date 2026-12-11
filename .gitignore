@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Environment files (never commit real credentials)
+.env
+.env.*
+!.env.example
+!backend/.env.example
+
+# Builds
+frontend/dist/
+dist/
+
+# Runtime data
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/backups/
+backend/logs/
+*.log
+
+# Test / tooling output
+coverage/
+.vite/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp

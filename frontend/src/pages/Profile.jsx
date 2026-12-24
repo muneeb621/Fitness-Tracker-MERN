@@ -12,7 +12,7 @@ import {
   UserPlus,
   Users,
 } from 'lucide-react';
-import api, { getErrorMessage } from '../api/client';
+import api, { assetUrl, getErrorMessage } from '../api/client';
 import EmptyState, { PageLoader } from '../components/EmptyState';
 import { useToast } from '../context/ToastContext';
 import { formatDate } from '../utils/date';
@@ -112,7 +112,7 @@ const Profile = () => {
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
           {user.avatar ? (
             <img
-              src={user.avatar}
+              src={assetUrl(user.avatar)}
               alt={user.name}
               className="h-20 w-20 shrink-0 rounded-2xl border border-line/30 object-cover"
             />

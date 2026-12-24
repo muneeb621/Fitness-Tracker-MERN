@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Search, Users, UserPlus, UserMinus, MessageSquare, Send, Loader2, Plus } from 'lucide-react';
-import api, { getErrorMessage } from '../api/client';
+import api, { assetUrl, getErrorMessage } from '../api/client';
 import { useToast } from '../context/ToastContext';
 import { timeAgo } from '../utils/date';
 
@@ -178,7 +178,7 @@ const Community = () => {
             {results.map((athlete) => (
               <div key={athlete._id} className="flex items-center gap-3 py-3">
                 {athlete.avatar ? (
-                  <img src={athlete.avatar} alt={athlete.name} className="h-10 w-10 rounded-full border border-line/30 object-cover" />
+                  <img src={assetUrl(athlete.avatar)} alt={athlete.name} className="h-10 w-10 rounded-full border border-line/30 object-cover" />
                 ) : (
                   <span className="flex h-10 w-10 items-center justify-center rounded-full border border-line/30 bg-gold/10 font-display text-sm text-gold">
                     {initials(athlete.name)}
@@ -208,8 +208,8 @@ const Community = () => {
         )}
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[1fr_1.4fr]">
-        <div className="glass card-pad h-fit">
+      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+        <div className="glass min-w-0 card-pad h-fit">
           <h3 className="font-display text-lg font-semibold uppercase tracking-wide text-body">Share with the board</h3>
           <p className="mt-1 text-[11px] text-muted">Ask a question or drop a win.</p>
           <form onSubmit={createPost} className="mt-4 space-y-3">
@@ -233,10 +233,10 @@ const Community = () => {
           </form>
         </div>
 
-        <div className="space-y-3">
-          <div className="flex items-center justify-between px-1">
-            <h3 className="font-display text-lg font-semibold uppercase tracking-wide text-body">Forum board</h3>
-            <span className="text-[11px] text-muted">{posts.length} posts</span>
+        <div className="min-w-0 space-y-3">
+          <div className="flex items-center justify-between gap-2 px-1">
+            <h3 className="min-w-0 font-display text-lg font-semibold uppercase tracking-wide text-body">Forum board</h3>
+            <span className="shrink-0 text-[11px] text-muted">{posts.length} posts</span>
           </div>
 
           {loadingPosts ? (
@@ -271,12 +271,12 @@ const Community = () => {
                     </p>
                   </div>
                 </div>
-                <p className="mt-3 text-xs leading-relaxed text-body/90">{post.content}</p>
+                <p className="mt-3 break-words text-xs leading-relaxed text-body/90 [overflow-wrap:anywhere]">{post.content}</p>
 
                 {(post.comments || []).length > 0 && (
                   <div className="mt-3 space-y-2 border-t border-line/10 pt-3">
                     {post.comments.map((comment) => (
-                      <p key={comment._id} className="text-[11px] leading-relaxed text-muted">
+                      <p key={comment._id} className="break-words text-[11px] leading-relaxed text-muted [overflow-wrap:anywhere]">
                         <span className="font-medium text-body">{comment.author?.name || 'Athlete'}:</span>{' '}
                         {comment.message}
                       </p>
@@ -284,9 +284,9 @@ const Community = () => {
                   </div>
                 )}
 
-                <div className="mt-3 flex gap-2">
+                <div className="mt-3 flex min-w-0 gap-2">
                   <input
-                    className="input !py-2 !text-xs"
+                    className="input min-w-0 flex-1 !py-2 !text-xs"
                     placeholder="Write a comment…"
                     value={commentDrafts[post._id] || ''}
                     onChange={(e) => setCommentDrafts((drafts) => ({ ...drafts, [post._id]: e.target.value }))}

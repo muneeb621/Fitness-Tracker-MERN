@@ -11,8 +11,9 @@ const Reminder = require('../models/Reminder');
 const WaterLog = require('../models/WaterLog');
 const SupportTicket = require('../models/SupportTicket');
 
+const { backupsDir: backupDir } = require('../config/paths');
+
 // Ensure backups directory exists
-const backupDir = path.join(__dirname, '..', 'backups');
 if (!fs.existsSync(backupDir)) {
   fs.mkdirSync(backupDir, { recursive: true });
 }

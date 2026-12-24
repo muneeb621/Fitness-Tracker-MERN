@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
+const { logsDir: logDir } = require('../config/paths');
 
-const logDir = path.join(__dirname, '..', 'logs');
 const MAX_LOG_BYTES = 5 * 1024 * 1024; // 5 MB per file before rotation
 
 const ensureDir = () => {

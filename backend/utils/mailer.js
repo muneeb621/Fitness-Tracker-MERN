@@ -17,17 +17,46 @@ const smtpConfig = () => {
   };
 };
 
-const isMailConfigured = () => Boolean(smtpConfig());
+// Prefer HTTPS email APIs (required on hosts that block outbound SMTP, e.g. Railway Hobby)
+const mailProvider = () => {
+  if (process.env.BREVO_API_KEY) {
+    return { name: 'brevo', apiKey: process.env.BREVO_API_KEY };
+  }
+  if (process.env.RESEND_API_KEY) {
+    return { name: 'resend', apiKey: process.env.RESEND_API_KEY };
+  }
+  const smtp = smtpConfig();
+  return smtp ? { name: 'smtp', config: smtp } : null;
+};
+
+const isMailConfigured = () => Boolean(mailProvider());
 
 const getTransporter = () => {
   const config = smtpConfig();
   if (!config) return null;
-  if (!transporter) transporter = nodemailer.createTransport(config);
+  if (!transporter) {
+    transporter = nodemailer.createTransport({
+      ...config,
+      connectionTimeout: 15000,
+      greetingTimeout: 15000,
+      socketTimeout: 20000,
+    });
+  }
   return transporter;
 };
 
 const mailFrom = () =>
-  process.env.MAIL_FROM || `"FITTRACK" <${process.env.SMTP_USER || 'no-reply@fittrack.app'}>`;
+  process.env.MAIL_FROM ||
+  `"FITTRACK" <${process.env.SMTP_USER || process.env.MAIL_FROM_EMAIL || 'no-reply@fittrack.app'}>`;
+
+const parseFrom = () => {
+  const raw = mailFrom();
+  const match = raw.match(/^\s*"?([^"<]*?)"?\s*<([^>]+)>\s*$/);
+  if (match) {
+    return { name: match[1].trim() || 'FITTRACK', email: match[2].trim() };
+  }
+  return { name: 'FITTRACK', email: raw.trim() };
+};
 
 const buildOtpEmail = ({ name, code, expiresInMinutes }) => {
   const firstName = String(name || 'athlete').split(' ')[0];
@@ -94,18 +123,77 @@ const buildOtpEmail = ({ name, code, expiresInMinutes }) => {
   return { subject, text, html };
 };
 
+const readJson = async (res) => {
+  try {
+    return await res.json();
+  } catch {
+    return {};
+  }
+};
+
+const sendMail = async ({ to, subject, text, html }) => {
+  const provider = mailProvider();
+  if (!provider) throw new Error('No email provider configured');
+
+  if (provider.name === 'brevo') {
+    const sender = parseFrom();
+    const url = process.env.BREVO_API_URL || 'https://api.brevo.com/v3/smtp/email';
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'api-key': provider.apiKey,
+        'content-type': 'application/json',
+        accept: 'application/json',
+      },
+      body: JSON.stringify({
+        sender: { name: sender.name, email: sender.email },
+        to: [{ email: to }],
+        subject,
+        htmlContent: html,
+        textContent: text,
+      }),
+      signal: AbortSignal.timeout(15000),
+    });
+    const data = await readJson(res);
+    if (!res.ok) {
+      throw new Error(`Brevo API ${res.status}: ${data.message || data.code || res.statusText}`);
+    }
+    return { messageId: data.messageId || data.messageIds?.[0] || '' };
+  }
+
+  if (provider.name === 'resend') {
+    const url = process.env.RESEND_API_URL || 'https://api.resend.com/emails';
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: {
+        authorization: `Bearer ${provider.apiKey}`,
+        'content-type': 'application/json',
+      },
+      body: JSON.stringify({ from: mailFrom(), to: [to], subject, text, html }),
+      signal: AbortSignal.timeout(15000),
+    });
+    const data = await readJson(res);
+    if (!res.ok) {
+      throw new Error(`Resend API ${res.status}: ${data.message || res.statusText}`);
+    }
+    return { messageId: data.id || '' };
+  }
+
+  const transport = getTransporter();
+  const info = await transport.sendMail({ from: mailFrom(), to, subject, text, html });
+  return { messageId: info.messageId };
+};
+
 /**
  * Sends a verification code. Returns { delivered: boolean }.
- * When SMTP is not configured in development the code is logged to the
+ * When no email provider is configured in development the code is logged to the
  * server console so the flow stays testable without credentials.
  */
 const sendOtpEmail = async ({ to, name, code, expiresInMinutes }) => {
-  const transport = getTransporter();
-
-  if (!transport) {
+  if (!isMailConfigured()) {
     if (process.env.NODE_ENV === 'production') {
       const err = new Error(
-        'Email delivery is not configured. Set SMTP_HOST, SMTP_USER and SMTP_PASS.'
+        'Email delivery is not configured. Set BREVO_API_KEY (or RESEND_API_KEY / SMTP_HOST, SMTP_USER and SMTP_PASS).'
       );
       err.statusCode = 503;
       err.appCode = 'MAIL_NOT_CONFIGURED';
@@ -114,7 +202,7 @@ const sendOtpEmail = async ({ to, name, code, expiresInMinutes }) => {
 
     if (process.env.NODE_ENV !== 'test') {
       console.log(
-        `\n[FITTRACK] SMTP not configured — verification code for ${to}: ${code} (expires in ${expiresInMinutes} min)\n`
+        `\n[FITTRACK] Email not configured — verification code for ${to}: ${code} (expires in ${expiresInMinutes} min)\n`
       );
     }
     return { delivered: false };
@@ -123,7 +211,7 @@ const sendOtpEmail = async ({ to, name, code, expiresInMinutes }) => {
   const { subject, text, html } = buildOtpEmail({ name, code, expiresInMinutes });
 
   try {
-    const info = await transport.sendMail({ from: mailFrom(), to, subject, text, html });
+    const info = await sendMail({ to, subject, text, html });
     return { delivered: true, messageId: info.messageId };
   } catch (error) {
     console.error('Failed to send verification email:', error.message);
@@ -136,11 +224,10 @@ const sendOtpEmail = async ({ to, name, code, expiresInMinutes }) => {
 
 /**
  * Sends a plain notification email. Returns { delivered: boolean }.
- * Silently does nothing when SMTP is not configured.
+ * Silently does nothing when email delivery is not configured.
  */
 const sendNotificationEmail = async ({ to, title, message, link }) => {
-  const transport = getTransporter();
-  if (!transport || !to) return { delivered: false };
+  if (!isMailConfigured() || !to) return { delivered: false };
 
   const safeLink = link && link.startsWith('http') ? link : '';
   const text = [title, '', message, safeLink ? `\nOpen FITTRACK: ${safeLink}` : '', '', 'Train • Track • Transform'].join('\n');
@@ -162,7 +249,7 @@ const sendNotificationEmail = async ({ to, title, message, link }) => {
 </html>`;
 
   try {
-    const info = await transport.sendMail({ from: mailFrom(), to, subject: title, text, html });
+    const info = await sendMail({ to, subject: title, text, html });
     return { delivered: true, messageId: info.messageId };
   } catch (error) {
     console.error('Failed to send notification email:', error.message);

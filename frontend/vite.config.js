@@ -10,5 +10,16 @@ export default defineConfig({
       '/uploads': { target: 'http://127.0.0.1:3000', changeOrigin: true },
     },
   },
-  build: { outDir: 'dist', sourcemap: false },
+  build: {
+    outDir: 'dist',
+    sourcemap: false,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          react: ['react', 'react-dom', 'react-router-dom'],
+          reports: ['xlsx', 'jspdf', 'jspdf-autotable', 'file-saver'],
+        },
+      },
+    },
+  },
 });

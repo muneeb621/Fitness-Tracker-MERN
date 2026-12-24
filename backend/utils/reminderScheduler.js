@@ -23,7 +23,7 @@ const tick = async () => {
         $or: [{ lastSentAt: null }, { lastSentAt: { $lt: todayStart } }],
       },
       { $set: { lastSentAt: now } },
-      { new: true }
+      { returnDocument: 'after' }
     );
     if (!claimed) continue;
 

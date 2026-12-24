@@ -428,10 +428,10 @@ const Workouts = () => {
             <div className="space-y-2">
               {form.exercises.length === 0 && <p className="rounded-xl border border-dashed border-line/25 px-4 py-5 text-center text-xs text-muted">No exercises added yet.</p>}
               {form.exercises.map((ex, i) => (
-                <div key={i} className="grid grid-cols-[1fr_auto] gap-2 rounded-xl border border-line/15 bg-surface2/40 p-2.5">
-                  <div className="col-span-2 flex items-center gap-2">
+                <div key={i} className="space-y-2 rounded-xl border border-line/15 bg-surface2/40 p-2.5">
+                  <div className="flex items-center gap-2">
                     <input
-                      className="input !py-2 !text-xs"
+                      className="input min-w-0 flex-1 !py-2 !text-xs"
                       placeholder="Exercise name"
                       value={ex.name}
                       onChange={(e) => setExercise(i, 'name', e.target.value)}
@@ -441,9 +441,9 @@ const Workouts = () => {
                     </button>
                   </div>
                   <div className="grid grid-cols-3 gap-2">
-                    <input className="input !py-2 !text-xs" type="number" min="0" placeholder="Sets" value={ex.sets} onChange={(e) => setExercise(i, 'sets', Number(e.target.value))} />
-                    <input className="input !py-2 !text-xs" type="number" min="0" placeholder="Reps" value={ex.reps} onChange={(e) => setExercise(i, 'reps', Number(e.target.value))} />
-                    <input className="input !py-2 !text-xs" type="number" min="0" step="0.5" placeholder={weightUnit(units)} value={ex.weight} onChange={(e) => setExercise(i, 'weight', Number(e.target.value))} />
+                    <input className="input min-w-0 !py-2 !pl-3 !pr-7 !text-xs" type="number" min="0" placeholder="Sets" value={ex.sets} onChange={(e) => setExercise(i, 'sets', Number(e.target.value))} />
+                    <input className="input min-w-0 !py-2 !pl-3 !pr-7 !text-xs" type="number" min="0" placeholder="Reps" value={ex.reps} onChange={(e) => setExercise(i, 'reps', Number(e.target.value))} />
+                    <input className="input min-w-0 !py-2 !pl-3 !pr-7 !text-xs" type="number" min="0" step="0.5" placeholder={weightUnit(units)} value={ex.weight} onChange={(e) => setExercise(i, 'weight', Number(e.target.value))} />
                   </div>
                 </div>
               ))}

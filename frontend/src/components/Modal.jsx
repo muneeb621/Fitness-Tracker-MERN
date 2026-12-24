@@ -3,10 +3,18 @@ import { X } from 'lucide-react';
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
+const FORM_FIELDS = 'input:not([disabled]):not([type="hidden"]), textarea:not([disabled]), select:not([disabled])';
 
 const Modal = ({ open, onClose, title, subtitle, children, footer, size = 'md' }) => {
   const panelRef = useRef(null);
   const previouslyFocused = useRef(null);
+  const onCloseRef = useRef(onClose);
+
+  // Keep the latest onClose without re-running the focus effect on every parent render
+  // (inline onClose callbacks change identity on each keystroke).
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -14,7 +22,7 @@ const Modal = ({ open, onClose, title, subtitle, children, footer, size = 'md' }
 
     const onKey = (e) => {
       if (e.key === 'Escape') {
-        onClose();
+        onCloseRef.current?.();
         return;
       }
       if (e.key !== 'Tab' || !panelRef.current) return;
@@ -40,20 +48,26 @@ const Modal = ({ open, onClose, title, subtitle, children, footer, size = 'md' }
     document.body.style.overflow = 'hidden';
 
     const focusTimer = window.setTimeout(() => {
-      if (!panelRef.current) return;
-      const [firstField] = Array.from(panelRef.current.querySelectorAll(FOCUSABLE));
-      (firstField || panelRef.current).focus();
+      const panel = panelRef.current;
+      if (!panel || panel.contains(document.activeElement)) return;
+      const [firstField] = Array.from(panel.querySelectorAll(FORM_FIELDS)).filter(
+        (node) => node.offsetParent !== null
+      );
+      const [firstFocusable] = Array.from(panel.querySelectorAll(FOCUSABLE)).filter(
+        (node) => node.offsetParent !== null
+      );
+      (firstField || firstFocusable || panel).focus();
     }, 30);
 
     return () => {
       document.removeEventListener('keydown', onKey);
       document.body.style.overflow = previous;
       window.clearTimeout(focusTimer);
-      if (previouslyFocused.current instanceof HTMLElement) {
+      if (previouslyFocused.current instanceof HTMLElement && document.contains(previouslyFocused.current)) {
         previouslyFocused.current.focus();
       }
     };
-  }, [open, onClose]);
+  }, [open]);
 
   if (!open) return null;
 

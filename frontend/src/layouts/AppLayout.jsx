@@ -24,7 +24,7 @@ import {
 } from 'lucide-react';
 import Logo from '../components/Logo';
 import { useAuth } from '../context/AuthContext';
-import api from '../api/client';
+import api, { assetUrl } from '../api/client';
 import { timeAgo } from '../utils/date';
 import { useToast } from '../context/ToastContext';
 
@@ -61,7 +61,7 @@ const Avatar = ({ user, size = 'h-9 w-9' }) => {
   if (user?.avatar && !imgError) {
     return (
       <img
-        src={user.avatar}
+        src={assetUrl(user.avatar)}
         alt={user.name}
         onError={() => setImgError(true)}
         className={`${size} shrink-0 rounded-full border border-line/40 object-cover`}

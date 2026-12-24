@@ -146,7 +146,7 @@ const getWeeklyInsights = async (userId, patternDays = 30) => {
         insights.recommendations.push(
           'Excellent consistency! Your average workout gap is under 2 days - maintain this routine for best results.'
         );
-      ) else if (patterns.summary.consistency === 'moderate') {
+      } else if (patterns.summary.consistency === 'moderate') {
         insights.recommendations.push(
           'Good effort! Try working out every 2-3 days to build a more consistent habit.'
         );

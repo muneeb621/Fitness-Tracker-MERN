@@ -435,7 +435,7 @@ const Reports = () => {
                     selectedMonth?.year || new Date().getFullYear(),
                   )
                 }
-                className="select w-full rounded-lg border border-line/20 bg-surface2 px-3 py-2 text-sm"
+                className="select w-full rounded-lg border border-line/20 bg-surface2 pl-3 !pr-10 py-2 text-sm"
               >
                 <option value="" disabled>
                   Select month
@@ -464,7 +464,7 @@ const Reports = () => {
                     Number(event.target.value),
                   )
                 }
-                className="select w-full rounded-lg border border-line/20 bg-surface2 px-3 py-2 text-sm"
+                className="select w-full rounded-lg border border-line/20 bg-surface2 pl-3 !pr-10 py-2 text-sm"
               >
                 {years.map((year) => (
                   <option key={year} value={year}>

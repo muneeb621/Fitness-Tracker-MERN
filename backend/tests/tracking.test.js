@@ -1,4 +1,4 @@
-const request = require('supertest');
+﻿const request = require('supertest');
 const mongoose = require('mongoose');
 const User = require('../models/User');
 const Workout = require('../models/Workout');
@@ -15,7 +15,7 @@ let auth;
 
 beforeAll(async () => {
   const dbUri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/fittrack_test';
-  await mongoose.connect(dbUri);
+  await mongoose.connect(dbUri, { runtimeAdapters: { os: require('os') } });
   server = app.listen(0);
 });
 

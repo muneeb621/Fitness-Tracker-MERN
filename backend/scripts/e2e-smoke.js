@@ -444,14 +444,31 @@ const run = async () => {
   const invalidMonth = await api('GET', '/api/reports/monthly?month=13&year=2026', { token });
   expectStatus('invalid report month rejected', invalidMonth, 400);
 
+  section('Insights & patterns');
+  const weeklyInsights = await api('GET', '/api/insights/weekly', { token });
+  const weeklyBody = expectStatus('GET /api/insights/weekly', weeklyInsights, 200);
+  check(
+    'weekly insights returned',
+    weeklyBody.success === true && Array.isArray(weeklyBody.data?.workoutInsights)
+  );
+  const patternsRes = await api('GET', '/api/insights/patterns?days=30', { token });
+  const patternsBody = expectStatus('GET /api/insights/patterns', patternsRes, 200);
+  check(
+    'workout patterns returned',
+    patternsBody.success === true && Array.isArray(patternsBody.data?.patterns)
+  );
+
   section('Reminders & notifications');
-  const reminderTime = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+  // Compute the current minute right before creating the reminder so a minute
+  // rollover during earlier tests cannot make the reminder miss its tick.
+  const reminderNow = new Date();
+  const reminderTime = `${pad(reminderNow.getHours())}:${pad(reminderNow.getMinutes())}`;
   const reminderCreate = await api('POST', '/api/reminders', {
     token,
     body: {
       title: `E2E Reminder ${runId}`,
       time: reminderTime,
-      days: [now.getDay()],
+      days: [reminderNow.getDay()],
       type: 'workout',
       note: 'Time to move',
     },

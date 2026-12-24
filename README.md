@@ -44,6 +44,7 @@ A production-ready full-stack fitness tracker built with the MERN stack. Dark lu
 - [User guide](docs/USER_GUIDE.md) — step-by-step walkthrough of every feature.
 - [Demo video script](docs/DEMO_SCRIPT.md) — shot list for recording the project walkthrough.
 - [Project summary](project-summary.md) — architecture, models and implementation notes.
+- [Production deployment guide](DEPLOYMENT_GUIDE.md) — deploy frontend to Vercel, backend to Railway, database on MongoDB Atlas.
 
 ---
 
@@ -302,6 +303,11 @@ All resource routes require `Authorization: Bearer <token>` except register/logi
 | GET | `/api/nutrition/history` | Search/filter meal history (`?search=&mealType=&from=&to=`) |
 | GET/POST | `/api/routines` | List / create reusable workout routines |
 | PUT/DELETE | `/api/routines/:id` | Update / delete a routine |
+| GET | `/api/insights/weekly` | Personalized weekly insights (workouts, nutrition, progress, recommendations) |
+| GET | `/api/insights/patterns?days=30` | Detected workout patterns over the last N days |
+| GET | `/api/water?date=YYYY-MM-DD` | Daily water intake log |
+| POST/DELETE | `/api/water` · `/api/water/:id` | Add / remove water log entries |
+| GET | `/api/achievements` | Earned and locked achievements |
 
 ---
 

@@ -44,8 +44,8 @@ export const ToastProvider = ({ children }) => {
               className={`pointer-events-auto flex items-start gap-3 overflow-hidden rounded-xl border bg-surface/95 px-4 py-3 shadow-card backdrop-blur-xl animate-fade-up ${className}`}
             >
               <Icon size={18} className="mt-0.5 shrink-0" />
-              <p className="flex-1 text-sm text-body/90">{message}</p>
-              <button onClick={() => dismiss(id)} className="text-muted transition hover:text-body" aria-label="Dismiss">
+              <p className="min-w-0 flex-1 break-words text-sm text-body/90 [overflow-wrap:anywhere]">{message}</p>
+              <button onClick={() => dismiss(id)} className="shrink-0 text-muted transition hover:text-body" aria-label="Dismiss">
                 <X size={15} />
               </button>
               <span className={`absolute bottom-0 left-0 h-0.5 w-full ${bar} opacity-60`} />

@@ -13,7 +13,7 @@ import {
   Target,
   User as UserIcon,
 } from 'lucide-react';
-import api, { getErrorMessage } from '../api/client';
+import api, { assetUrl, getErrorMessage } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { ACTIVITY_LEVELS, GOALS } from '../utils/constants';
@@ -294,7 +294,7 @@ const Settings = () => {
             <div className="relative mx-auto h-24 w-24">
               {user?.avatar ? (
                 <img
-                  src={user.avatar}
+                  src={assetUrl(user.avatar)}
                   alt={user.name}
                   className="h-24 w-24 rounded-full border-2 border-gold/40 object-cover"
                 />

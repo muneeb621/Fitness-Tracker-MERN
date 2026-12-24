@@ -4,6 +4,11 @@ const notify = require('../utils/notify');
 const { syncAchievements } = require('../utils/achievements');
 const fs = require('fs');
 const path = require('path');
+const { uploadsDir } = require('../config/paths');
+
+// Resolve a stored /uploads/<file> URL to a path inside the uploads directory.
+const photoFilePath = (url) =>
+  path.join(uploadsDir, path.basename(String(url || '').split('?')[0]));
 
 // @desc List progress entries
 // @route GET /api/progress
@@ -186,7 +191,7 @@ const deleteProgress = asyncHandler(async (req, res) => {
   // Remove any uploaded progress photos from disk
   (entry.photos || []).forEach((url) => {
     try {
-      fs.unlinkSync(path.join(__dirname, '..', url.replace(/^\/uploads\//, 'uploads/')));
+      fs.unlinkSync(photoFilePath(url));
     } catch {
       /* file already gone */
     }
@@ -234,7 +239,7 @@ const deletePhoto = asyncHandler(async (req, res) => {
   await entry.save();
 
   try {
-    fs.unlinkSync(path.join(__dirname, '..', url.replace(/^\/uploads\//, 'uploads/')));
+    fs.unlinkSync(photoFilePath(url));
   } catch {
     /* file already gone */
   }

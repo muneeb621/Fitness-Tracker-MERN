@@ -13,15 +13,14 @@ const WorkoutRoutine = require('../models/WorkoutRoutine');
 const asyncHandler = require('../utils/asyncHandler');
 const fs = require('fs');
 const path = require('path');
-
-const uploadsDir = path.join(__dirname, '..', 'uploads');
+const { uploadsDir } = require('../config/paths');
 
 const fileFromUrl = (url) => {
   if (!url || typeof url !== 'string') return null;
   const name = path.basename(url.split('?')[0]);
   if (!name) return null;
   const full = path.join(uploadsDir, name);
-  return full.startsWith(uploadsDir) ? full : null;
+  return full.startsWith(uploadsDir + path.sep) ? full : null;
 };
 
 const { protect } = require('../middleware/authMiddleware');
@@ -54,7 +53,7 @@ router.put('/consent', protect, async (req, res) => {
         consentGiven,
         consentDate: consentGiven ? new Date() : null,
       },
-      { new: true }
+      { returnDocument: 'after' }
     ).select('-password');
 
     res.json({

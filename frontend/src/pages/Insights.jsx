@@ -12,7 +12,7 @@ const Insights = () => {
   useEffect(() => {
     if (!user) return;
     setLoading(true);
-    api.get('/api/insights/weekly')
+    api.get('/insights/weekly')
       .then((res) => {
         setInsights(res.data.data);
       })

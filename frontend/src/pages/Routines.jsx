@@ -193,8 +193,8 @@ const Routines = () => {
 
               <ul className="mt-3 flex-1 space-y-1.5 text-xs text-muted">
                 {(routine.exercises || []).slice(0, 4).map((exercise, index) => (
-                  <li key={index} className="flex justify-between gap-3">
-                    <span className="truncate text-body/90">{exercise.name}</span>
+                  <li key={index} className="flex min-w-0 justify-between gap-3">
+                    <span className="min-w-0 truncate text-body/90">{exercise.name}</span>
                     <span className="shrink-0">
                       {exercise.sets}×{exercise.reps}{exercise.weight ? ` · ${toDisplayWeight(exercise.weight, units)}${weightUnit(units)}` : ''}
                     </span>
@@ -282,10 +282,10 @@ const Routines = () => {
                 <p className="rounded-xl border border-dashed border-line/25 px-4 py-5 text-center text-xs text-muted">No exercises added yet.</p>
               )}
               {form.exercises.map((exercise, index) => (
-                <div key={index} className="grid grid-cols-[1fr_auto] gap-2 rounded-xl border border-line/15 bg-surface2/40 p-2.5">
-                  <div className="col-span-2 flex items-center gap-2">
+                <div key={index} className="space-y-2 rounded-xl border border-line/15 bg-surface2/40 p-2.5">
+                  <div className="flex items-center gap-2">
                     <input
-                      className="input !py-2 !text-xs"
+                      className="input min-w-0 flex-1 !py-2 !text-xs"
                       placeholder="Exercise name"
                       value={exercise.name}
                       onChange={(e) => setExercise(index, 'name', e.target.value)}
@@ -295,9 +295,9 @@ const Routines = () => {
                     </button>
                   </div>
                   <div className="grid grid-cols-3 gap-2">
-                    <input className="input !py-2 !text-xs" type="number" min="0" placeholder="Sets" value={exercise.sets} onChange={(e) => setExercise(index, 'sets', Number(e.target.value))} />
-                    <input className="input !py-2 !text-xs" type="number" min="0" placeholder="Reps" value={exercise.reps} onChange={(e) => setExercise(index, 'reps', Number(e.target.value))} />
-                    <input className="input !py-2 !text-xs" type="number" min="0" step="0.5" placeholder={weightUnit(units)} value={exercise.weight} onChange={(e) => setExercise(index, 'weight', Number(e.target.value))} />
+                    <input className="input min-w-0 !py-2 !pl-3 !pr-7 !text-xs" type="number" min="0" placeholder="Sets" value={exercise.sets} onChange={(e) => setExercise(index, 'sets', Number(e.target.value))} />
+                    <input className="input min-w-0 !py-2 !pl-3 !pr-7 !text-xs" type="number" min="0" placeholder="Reps" value={exercise.reps} onChange={(e) => setExercise(index, 'reps', Number(e.target.value))} />
+                    <input className="input min-w-0 !py-2 !pl-3 !pr-7 !text-xs" type="number" min="0" step="0.5" placeholder={weightUnit(units)} value={exercise.weight} onChange={(e) => setExercise(index, 'weight', Number(e.target.value))} />
                   </div>
                 </div>
               ))}

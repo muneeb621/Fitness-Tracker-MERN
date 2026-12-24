@@ -73,7 +73,7 @@ const closeTicket = asyncHandler(async (req, res) => {
   const ticket = await SupportTicket.findOneAndUpdate(
     { _id: req.params.id, user: req.user._id },
     { status: 'closed' },
-    { new: true }
+    { returnDocument: 'after' }
   );
   if (!ticket) {
     res.status(404);

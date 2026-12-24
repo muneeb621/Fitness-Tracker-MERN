@@ -200,7 +200,7 @@ const verifyOtp = asyncHandler(async (req, res) => {
       $set: { emailVerified: true, emailVerifiedAt: new Date(), otpAttempts: 0 },
       $unset: { otpHash: '', otpExpiresAt: '', otpLastSentAt: '' },
     },
-    { new: true }
+    { returnDocument: 'after' }
   );
 
   await notify(verified._id, {

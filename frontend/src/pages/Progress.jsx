@@ -14,7 +14,7 @@ import {
   Ruler,
   Activity,
 } from 'lucide-react';
-import api, { getErrorMessage } from '../api/client';
+import api, { assetUrl, getErrorMessage } from '../api/client';
 import Modal from '../components/Modal';
 import WeightChart from '../components/WeightChart';
 import TrendChart from '../components/TrendChart';
@@ -469,7 +469,7 @@ const Progress = () => {
                       onClick={() => entry && openPhotos(entry)}
                       className="group relative aspect-[4/5] overflow-hidden rounded-xl border border-line/20 bg-surface2"
                     >
-                      <img src={url} alt={`Progress on ${date}`} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+                      <img src={assetUrl(url)} alt={`Progress on ${date}`} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
                       <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-2 pb-1.5 pt-6 text-left text-[10px] text-white/90">
                         {formatDate(date, { month: 'short', day: 'numeric' })}
                       </span>
@@ -665,7 +665,7 @@ const Progress = () => {
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
               {photoEntry.photos.map((url) => (
                 <div key={url} className="group relative overflow-hidden rounded-xl border border-line/20">
-                  <img src={url} alt="Progress" className="aspect-[4/5] w-full object-cover" />
+                  <img src={assetUrl(url)} alt="Progress" className="aspect-[4/5] w-full object-cover" />
                   <button
                     type="button"
                     onClick={() => removePhoto(url)}

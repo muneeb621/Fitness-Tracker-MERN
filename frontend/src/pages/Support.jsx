@@ -203,15 +203,15 @@ const Support = () => {
         </div>
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[1fr_1.4fr]">
+      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
         {/* FAQ */}
-        <div className="space-y-4">
+        <div className="min-w-0 space-y-4">
           <div className="glass corner-accent card-pad">
             <div className="flex items-center gap-3">
               <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gold/10 text-gold">
                 <LifeBuoy size={20} />
               </span>
-              <div>
+              <div className="min-w-0">
                 <h3 className="font-display text-lg font-semibold uppercase tracking-wide text-body">Quick answers</h3>
                 <p className="text-[11px] text-muted">Most questions are already covered.</p>
               </div>
@@ -226,14 +226,14 @@ const Support = () => {
                     className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left"
                     aria-expanded={openFaq === i}
                   >
-                    <span className="text-xs font-medium text-body">{faq.q}</span>
+                    <span className="min-w-0 break-words text-xs font-medium text-body [overflow-wrap:anywhere]">{faq.q}</span>
                     <ChevronDown
                       size={15}
                       className={`shrink-0 text-muted transition-transform ${openFaq === i ? 'rotate-180 text-gold' : ''}`}
                     />
                   </button>
                   {openFaq === i && (
-                    <p className="border-t border-line/10 px-4 py-3 text-xs leading-relaxed text-muted">{faq.a}</p>
+                    <p className="break-words border-t border-line/10 px-4 py-3 text-xs leading-relaxed text-muted [overflow-wrap:anywhere]">{faq.a}</p>
                   )}
                 </div>
               ))}
@@ -260,10 +260,10 @@ const Support = () => {
         </div>
 
         {/* Tickets */}
-        <div className="space-y-3">
-          <div className="flex items-center justify-between px-1">
-            <h3 className="font-display text-lg font-semibold uppercase tracking-wide text-body">Your tickets</h3>
-            <span className="text-[11px] text-muted">{tickets.length} total</span>
+        <div className="min-w-0 space-y-3">
+          <div className="flex items-center justify-between gap-2 px-1">
+            <h3 className="min-w-0 font-display text-lg font-semibold uppercase tracking-wide text-body">Your tickets</h3>
+            <span className="shrink-0 text-[11px] text-muted">{tickets.length} total</span>
           </div>
 
           {loading ? (
@@ -285,7 +285,7 @@ const Support = () => {
             tickets.map((ticket) => {
               const isOpen = expanded === ticket._id;
               return (
-                <div key={ticket._id} className="glass overflow-hidden">
+                <div key={ticket._id} className="glass min-w-0 overflow-hidden">
                   <button
                     type="button"
                     onClick={() => {
@@ -299,11 +299,11 @@ const Support = () => {
                       <MessageSquare size={16} />
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="flex flex-wrap items-center gap-2">
-                        <span className="text-sm font-medium text-body">{ticket.subject}</span>
-                        <span className={`badge ${STATUS_STYLES[ticket.status] || ''}`}>{ticket.status}</span>
+                      <span className="flex min-w-0 flex-wrap items-center gap-2">
+                        <span className="min-w-0 max-w-full break-words text-sm font-medium text-body [overflow-wrap:anywhere]">{ticket.subject}</span>
+                        <span className={`badge shrink-0 ${STATUS_STYLES[ticket.status] || ''}`}>{ticket.status}</span>
                       </span>
-                      <span className="mt-1 block text-[11px] text-muted">
+                      <span className="mt-1 block break-words text-[11px] text-muted [overflow-wrap:anywhere]">
                         {ticket.category} · {ticket.priority} priority · {timeAgo(ticket.createdAt)} ·{' '}
                         {ticket.replies?.length || 0} replies
                       </span>
@@ -315,16 +315,16 @@ const Support = () => {
                   </button>
 
                   {isOpen && (
-                    <div className="border-t border-line/15 px-5 py-4">
-                      <div className="space-y-3">
-                        <div className="rounded-xl border border-line/15 bg-surface2/40 p-3.5">
+                    <div className="min-w-0 border-t border-line/15 px-5 py-4">
+                      <div className="min-w-0 space-y-3">
+                        <div className="min-w-0 rounded-xl border border-line/15 bg-surface2/40 p-3.5">
                           <p className="text-[10px] uppercase tracking-wider text-gold">You · {formatDate(ticket.createdAt)}</p>
-                          <p className="mt-1.5 text-xs leading-relaxed text-body/90">{ticket.message}</p>
+                          <p className="mt-1.5 break-words text-xs leading-relaxed text-body/90 [overflow-wrap:anywhere]">{ticket.message}</p>
                         </div>
                         {(ticket.replies || []).map((r) => (
                           <div
                             key={r._id}
-                            className={`rounded-xl border p-3.5 ${
+                            className={`min-w-0 rounded-xl border p-3.5 ${
                               r.sender === 'support' ? 'border-gold/20 bg-gold/[0.06]' : 'border-line/15 bg-surface2/40'
                             }`}
                           >
@@ -335,14 +335,14 @@ const Support = () => {
                             >
                               {r.sender === 'support' ? 'FITTRACK Support' : 'You'} · {timeAgo(r.createdAt)}
                             </p>
-                            <p className="mt-1.5 text-xs leading-relaxed text-body/90">{r.message}</p>
+                            <p className="mt-1.5 break-words text-xs leading-relaxed text-body/90 [overflow-wrap:anywhere]">{r.message}</p>
                           </div>
                         ))}
 
                         {ticket.status !== 'closed' && (
-                          <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+                          <div className="mt-4 flex min-w-0 flex-col gap-2 sm:flex-row sm:items-center">
                             <input
-                              className="input !py-2.5"
+                              className="input min-w-0 sm:flex-1 !py-2.5"
                               placeholder="Write a reply…"
                               value={reply}
                               onChange={(e) => setReply(e.target.value)}
@@ -405,7 +405,7 @@ const Support = () => {
             <div>
               <label className="label">Category</label>
               <select
-                className="input"
+                className="select"
                 value={form.category}
                 onChange={(e) => setForm({ ...form, category: e.target.value })}
               >
@@ -418,7 +418,7 @@ const Support = () => {
             <div>
               <label className="label">Priority</label>
               <select
-                className="input"
+                className="select"
                 value={form.priority}
                 onChange={(e) => setForm({ ...form, priority: e.target.value })}
               >

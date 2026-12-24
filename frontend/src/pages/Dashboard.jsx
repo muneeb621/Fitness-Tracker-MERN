@@ -15,7 +15,6 @@ import {
 import { useAuth } from '../context/AuthContext';
 import api from '../api/client';
 import StatCard from '../components/StatCard';
-import Insights from '../pages/Insights';
 import WeeklyChart from '../components/WeeklyChart';
 import WorkoutMix from '../components/WorkoutMix';
 import WeightChart from '../components/WeightChart';
@@ -44,15 +43,13 @@ const Dashboard = () => {
       api.get(`/nutrition?date=${todayISO()}`),
       api.get('/workouts?limit=4'),
       api.get('/progress/summary'),
-      api.get('/api/insights/weekly'),
     ])
-      .then(([s, n, w, p, i]) => {
+      .then(([s, n, w, p]) => {
         if (!alive) return;
         setStats(s.data);
         setNutrition(n.data);
         setRecent(w.data.workouts);
         setProgress(p.data);
-        setInsights(i.data);
       })
       .catch(() => {})
       .finally(() => alive && setLoading(false));

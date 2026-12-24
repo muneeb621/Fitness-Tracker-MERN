@@ -12,7 +12,7 @@ const WorkoutPatterns = () => {
   useEffect(() => {
     if (!user) return;
     setLoading(true);
-    api.get('/api/insights/patterns?days=30')
+    api.get('/insights/patterns?days=30')
       .then((res) => {
         setPatterns(res.data.data);
       })

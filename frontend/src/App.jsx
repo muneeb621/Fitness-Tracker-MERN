@@ -18,6 +18,7 @@ import Privacy from './pages/Privacy';
 import AppLayout from './layouts/AppLayout';
 import ProtectedRoute from './components/ProtectedRoute';
 import Reports from './pages/Reports';
+import Chat from './pages/Chat';
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
@@ -54,6 +55,7 @@ const App = () => (
         <Route path="community" element={<Community />} />
         <Route path="community/:id" element={<Profile />} />
         <Route path="reports" element={<Reports />} />
+        <Route path="chat" element={<Chat />} />
         <Route path="settings" element={<Settings />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

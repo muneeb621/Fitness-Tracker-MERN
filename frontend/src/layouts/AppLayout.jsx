@@ -21,6 +21,7 @@ import {
   Sun,
   Plus,
   MessageCircle,
+  Bot,
 } from 'lucide-react';
 import Logo from '../components/Logo';
 import { useAuth } from '../context/AuthContext';
@@ -36,6 +37,7 @@ const NAV = [
   { to: '/app/progress', label: 'Progress', icon: TrendingUp, title: 'Progress' },
   { to: '/app/achievements', label: 'Achievements', icon: Trophy, title: 'Achievements' },
   { to: '/app/reports', label: 'Reports', icon: FileBarChart2, title: 'Reports' },
+  { to: '/app/chat', label: 'AI Coach', icon: Bot, title: 'AI Coach' },
   { to: '/app/reminders', label: 'Reminders', icon: BellRing, title: 'Reminders' },
   { to: '/app/support', label: 'Support', icon: LifeBuoy, title: 'Support' },
   { to: '/app/community', label: 'Community', icon: Users, title: 'Community' },

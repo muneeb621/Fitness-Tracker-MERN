@@ -286,7 +286,7 @@ npx vercel logs <deployment-url>                   # Vercel runtime/build logs
 - [ ] Consider removing the seeded demo account in production (or change its password).
 - [ ] Configure Atlas backups (M0 has limited snapshots; take manual exports before major changes).
 - [ ] Optional hardening next steps: S3/R2 object storage for uploads, refresh-token rotation, 2FA, Redis-backed rate limiting for multiple replicas.
-- [ ] **Grok AI chatbot** — `GROK_API_KEY` set on Railway (see below). On Railway Hobby, outbound SMTP is blocked but Grok API calls over HTTPS work. See §9 for activation steps.
+- [ ] **Groq AI chatbot** — `GROQ_API_KEY` set on Railway (see §9). On Railway Hobby, outbound SMTP is blocked but Groq API calls over HTTPS work.
 
 ---
 

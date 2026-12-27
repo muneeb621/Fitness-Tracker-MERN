@@ -90,6 +90,14 @@ const groqChat = async (messages, options = {}) => {
     if (!res.ok) {
       const upstream = data?.error?.message || data?.error || data?.message || `Groq API returned ${res.status}`;
       console.error('Groq API error:', upstream, { status: res.status });
+
+      // Never show provider key-console links or raw auth errors to end users.
+      if (res.status === 401 || res.status === 403 || /api key|unauthori[sz]ed|authentication/i.test(String(upstream))) {
+        return {
+          success: false,
+          error: 'The AI coach is temporarily unavailable because its provider credentials are not valid. Please try again later.',
+        };
+      }
       return { success: false, error: upstream };
     }
 

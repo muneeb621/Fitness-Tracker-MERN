@@ -108,7 +108,8 @@ describe('POST /api/chat', () => {
 
     expect(res.status).toBe(502);
     expect(res.body.success).toBe(false);
-    expect(res.body.message).toMatch(/Invalid API Key/);
+    expect(res.body.message).toMatch(/temporarily unavailable/i);
+    expect(res.body.message).not.toMatch(/console\.|api key|Invalid API Key/i);
   });
 
   it('reports when the API key is missing', async () => {

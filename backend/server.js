@@ -185,6 +185,13 @@ const startServer = async () => {
     if (!process.env.CLIENT_URL && !process.env.CLIENT_URLS) {
       logger.warn('CLIENT_URL is not set — browser requests from your frontend origin will be blocked by CORS.');
     }
+    if (!process.env.GROQ_API_KEY) {
+      logger.warn(
+        process.env.GROK_API_KEY
+          ? 'AI coach is using the legacy GROK_API_KEY (xAI). Set GROQ_API_KEY (https://console.groq.com/keys) on Railway for the Groq-powered coach.'
+          : 'AI coach is not configured: set GROQ_API_KEY (https://console.groq.com/keys) on Railway.'
+      );
+    }
   }
 
   await connectDB();
